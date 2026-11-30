@@ -470,3 +470,129 @@ button, input, textarea, select { font-family: inherit; }
   .sidebar { width: 100%; }
   .metrics-row, .subjects-grid, .timeline-pills, .form-row-2, .annual-grid, .habits-grid, .explanatory-cards-grid { grid-template-columns: 1fr; }
 }
+/* ==========================================================================
+   10. TELA INICIAL DE ENTRADA E AUTENTICAÇÃO (AUTH GATE)
+   ========================================================================== */
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--bg-canvas);
+}
+
+.auth-gate[hidden] {
+  display: none !important;
+}
+
+/* Enquanto o login estiver visível, oculta completamente a estrutura do site atrás */
+body:has(#authGate:not([hidden])) > *:not(#authGate) {
+  display: none !important;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 27.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(11, 19, 30, 0.14);
+}
+
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.auth-gate-brand .eyebrow {
+  margin-bottom: 0;
+}
+
+.auth-gate-card h1 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
+}
+
+.auth-gate-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.login-mode-tabs {
+  margin-bottom: 1rem;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  padding-right: 4.75rem;
+}
+
+.btn-toggle-pass {
+  position: absolute;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0.15rem 0 0.5rem;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox-inline input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.auth-gate-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.contact-feedback.is-error {
+  background: var(--primary-tint);
+  border-color: var(--primary-tint-border);
+  color: var(--primary-tint-text);
+}

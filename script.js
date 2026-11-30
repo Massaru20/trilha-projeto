@@ -1,11 +1,92 @@
 // ==========================================================================
-// DADOS E ESTADO DO PROTÓTIPO TRILHA (2026)
+// DADOS PADRÃO E ESTADO DO PROTÓTIPO TRILHA (2026)
 // ==========================================================================
+function getDefaultUserWorkspace() {
+  return {
+    selectedSubjectId: "matematica",
+    dailyGoalDone: 2,
+    dailyGoalTotal: 3,
+    completedActivities: 24,
+    subjects: [
+      {
+        id: "matematica",
+        name: "Matemática",
+        professor: "Prof. Rafael Costa",
+        daysLabel: "SEG · QUA",
+        scheduleFull: "Segunda e quarta · 16h às 17h",
+        colorKey: "blue",
+        dotColor: "#2563eb",
+        completedSteps: 12,
+        totalSteps: 20,
+        nextStepLabel: "Próximo: funções do 2º grau",
+        objective: "Ganhar confiança em funções e resolver questões do ENEM.",
+        material: "Apostila de Matemática",
+        steps: [
+          { num: 13, tag: "PRÓXIMO PASSO", title: "Funções do 2º grau", meta: "Leitura + prática · 30 min", active: true },
+          { num: 14, tag: "NA SEQUÊNCIA", title: "Gráficos e vértice da parábola", meta: "Estudo orientado · 25 min", active: false },
+          { num: 15, tag: "NA SEQUÊNCIA", title: "Lista de exercícios", meta: "Estudo orientado · 25 min", active: false }
+        ]
+      },
+      {
+        id: "biologia",
+        name: "Biologia",
+        professor: "Profa. Marina Lima",
+        daysLabel: "TER · QUI",
+        scheduleFull: "Terça e quinta · 14h às 15h",
+        colorKey: "green",
+        dotColor: "#059669",
+        completedSteps: 7,
+        totalSteps: 20,
+        nextStepLabel: "Próximo: divisão celular",
+        objective: "Compreender citologia, genética e ecologia com mapas mentais.",
+        material: "Apostila de Biologia",
+        steps: [
+          { num: 8, tag: "PRÓXIMO PASSO", title: "Divisão celular (Mitose e Meiose)", meta: "Leitura + resumo · 30 min", active: true },
+          { num: 9, tag: "NA SEQUÊNCIA", title: "Síntese proteica e DNA", meta: "Estudo orientado · 25 min", active: false },
+          { num: 10, tag: "NA SEQUÊNCIA", title: "Questões comentadas", meta: "Prática · 25 min", active: false }
+        ]
+      },
+      {
+        id: "redacao",
+        name: "Redação",
+        professor: "Profa. Júlia Alves",
+        daysLabel: "SEXTA",
+        scheduleFull: "Sexta-feira · 15h às 16h30",
+        colorKey: "purple",
+        dotColor: "#7c3aed",
+        completedSteps: 9,
+        totalSteps: 12,
+        nextStepLabel: "Próximo: repertório sociocultural",
+        objective: "Estruturar argumentação dissertativa e alcançar nota máxima.",
+        material: "Guia de Redação Nota 1000",
+        steps: [
+          { num: 10, tag: "PRÓXIMO PASSO", title: "Repertório sociocultural produtivo", meta: "Leitura + fichamento · 30 min", active: true },
+          { num: 11, tag: "NA SEQUÊNCIA", title: "Coesão e conectivos interparágrafos", meta: "Estudo orientado · 25 min", active: false },
+          { num: 12, tag: "NA SEQUÊNCIA", title: "Proposta de intervenção completa", meta: "Prática escrita · 40 min", active: false }
+        ]
+      }
+    ],
+    agenda: [
+      {
+        day: "19",
+        month: "NOV",
+        badgeClass: "blue",
+        title: "Revisão de funções",
+        subtitle: "Matemática · 16h às 17h"
+      },
+      {
+        day: "20",
+        month: "NOV",
+        badgeClass: "orange",
+        title: "Consciência Negra",
+        subtitle: "Feriado nacional · dia de descanso"
+      }
+    ]
+  };
+}
+
 const state = {
-  selectedSubjectId: "matematica",
-  dailyGoalDone: 2,
-  dailyGoalTotal: 3,
-  completedActivities: 24,
+  currentUserEmail: null,
   showOptionalHolidays: false,
   searchQuery: "",
   activeFilter: "all",
@@ -15,82 +96,64 @@ const state = {
     highContrast: false,
     fontScale: 100
   },
-  subjects: [
-    {
-      id: "matematica",
-      name: "Matemática",
-      professor: "Prof. Rafael Costa",
-      daysLabel: "SEG · QUA",
-      scheduleFull: "Segunda e quarta · 16h às 17h",
-      colorKey: "blue",
-      dotColor: "#2563eb",
-      completedSteps: 12,
-      totalSteps: 20,
-      nextStepLabel: "Próximo: funções do 2º grau",
-      objective: "Ganhar confiança em funções e resolver questões do ENEM.",
-      material: "Apostila de Matemática",
-      steps: [
-        { num: 13, tag: "PRÓXIMO PASSO", title: "Funções do 2º grau", meta: "Leitura + prática · 30 min", active: true },
-        { num: 14, tag: "NA SEQUÊNCIA", title: "Gráficos e vértice da parábola", meta: "Estudo orientado · 25 min", active: false },
-        { num: 15, tag: "NA SEQUÊNCIA", title: "Lista de exercícios", meta: "Estudo orientado · 25 min", active: false }
-      ]
-    },
-    {
-      id: "biologia",
-      name: "Biologia",
-      professor: "Profa. Marina Lima",
-      daysLabel: "TER · QUI",
-      scheduleFull: "Terça e quinta · 14h às 15h",
-      colorKey: "green",
-      dotColor: "#059669",
-      completedSteps: 7,
-      totalSteps: 20,
-      nextStepLabel: "Próximo: divisão celular",
-      objective: "Compreender citologia, genética e ecologia com mapas mentais.",
-      material: "Apostila de Biologia",
-      steps: [
-        { num: 8, tag: "PRÓXIMO PASSO", title: "Divisão celular (Mitose e Meiose)", meta: "Leitura + resumo · 30 min", active: true },
-        { num: 9, tag: "NA SEQUÊNCIA", title: "Síntese proteica e DNA", meta: "Estudo orientado · 25 min", active: false },
-        { num: 10, tag: "NA SEQUÊNCIA", title: "Questões comentadas", meta: "Prática · 25 min", active: false }
-      ]
-    },
-    {
-      id: "redacao",
-      name: "Redação",
-      professor: "Profa. Júlia Alves",
-      daysLabel: "SEXTA",
-      scheduleFull: "Sexta-feira · 15h às 16h30",
-      colorKey: "purple",
-      dotColor: "#7c3aed",
-      completedSteps: 9,
-      totalSteps: 12,
-      nextStepLabel: "Próximo: repertório sociocultural",
-      objective: "Estruturar argumentação dissertativa e alcançar nota máxima.",
-      material: "Guia de Redação Nota 1000",
-      steps: [
-        { num: 10, tag: "PRÓXIMO PASSO", title: "Repertório sociocultural produtivo", meta: "Leitura + fichamento · 30 min", active: true },
-        { num: 11, tag: "NA SEQUÊNCIA", title: "Coesão e conectivos interparágrafos", meta: "Estudo orientado · 25 min", active: false },
-        { num: 12, tag: "NA SEQUÊNCIA", title: "Proposta de intervenção completa", meta: "Prática escrita · 40 min", active: false }
-      ]
-    }
-  ],
-  agenda: [
-    {
-      day: "19",
-      month: "NOV",
-      badgeClass: "blue",
-      title: "Revisão de funções",
-      subtitle: "Matemática · 16h às 17h"
-    },
-    {
-      day: "20",
-      month: "NOV",
-      badgeClass: "orange",
-      title: "Consciência Negra",
-      subtitle: "Feriado nacional · dia de descanso"
-    }
-  ]
+  ...getDefaultUserWorkspace()
 };
+
+// ==========================================================================
+// PERSISTÊNCIA ISOLADA POR USUÁRIO NO NAVEGADOR (LOCALSTORAGE)
+// ==========================================================================
+function saveCurrentUserWorkspace() {
+  if (!state.currentUserEmail) return;
+  const payload = {
+    selectedSubjectId: state.selectedSubjectId,
+    dailyGoalDone: state.dailyGoalDone,
+    dailyGoalTotal: state.dailyGoalTotal,
+    completedActivities: state.completedActivities,
+    subjects: state.subjects,
+    agenda: state.agenda
+  };
+  try {
+    localStorage.setItem(`trilha_workspace_${state.currentUserEmail}`, JSON.stringify(payload));
+  } catch (e) {
+    // Ignora caso localStorage esteja cheio ou bloqueado
+  }
+}
+
+function loadUserWorkspace(email) {
+  state.currentUserEmail = email;
+  const defaults = getDefaultUserWorkspace();
+  let workspace = defaults;
+
+  try {
+    const raw = localStorage.getItem(`trilha_workspace_${email}`);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      workspace = { ...defaults, ...parsed };
+    }
+  } catch (e) {
+    workspace = defaults;
+  }
+
+  state.selectedSubjectId = workspace.selectedSubjectId;
+  state.dailyGoalDone = workspace.dailyGoalDone;
+  state.dailyGoalTotal = workspace.dailyGoalTotal;
+  state.completedActivities = workspace.completedActivities;
+  state.subjects = workspace.subjects;
+  state.agenda = workspace.agenda;
+
+  // Atualiza indicadores visuais da meta e atividades
+  const pct = Math.min(100, Math.round((state.dailyGoalDone / state.dailyGoalTotal) * 100));
+  const goalDisplay = document.getElementById("daily-goal-display");
+  const goalBar = document.getElementById("daily-goal-bar");
+  const activitiesCount = document.getElementById("completed-activities-count");
+
+  if (goalDisplay) goalDisplay.textContent = `${state.dailyGoalDone} de ${state.dailyGoalTotal}`;
+  if (goalBar) goalBar.style.width = `${pct}%`;
+  if (activitiesCount) activitiesCount.textContent = `${state.completedActivities} atividades`;
+
+  renderSubjects();
+  renderAgenda();
+}
 
 // ==========================================================================
 // CONTROLE DE ACESSIBILIDADE (WCAG: TEMA, ALTO CONTRASTE E FONTE)
@@ -324,7 +387,7 @@ function switchView(viewName) {
 
   const breadcrumb = document.getElementById("topbar-breadcrumb");
   if (viewName === "dashboard") {
-    breadcrumb.innerHTML = `<strong>Meu espaço</strong><span>/</span><span>Visão geral</span>`;
+    breadcrumb.innerHTML = `<strong>Meu espaço</strong><span>/</span><span>Minhas matérias</span>`;
   } else if (viewName === "how-to-study") {
     breadcrumb.innerHTML = `<strong>Meu espaço</strong><span>/</span><span>Como estudar</span>`;
   } else if (viewName === "about-us") {
@@ -339,6 +402,7 @@ function openSubjectDetail(subjectId) {
   if (!subj) return;
 
   state.selectedSubjectId = subjectId;
+  saveCurrentUserWorkspace();
   const percent = Math.round((subj.completedSteps / subj.totalSteps) * 100);
 
   document.getElementById("topbar-breadcrumb").innerHTML = `
@@ -383,6 +447,7 @@ function openSubjectDetail(subjectId) {
         subj.completedSteps += 1;
         state.completedActivities += 1;
         document.getElementById("completed-activities-count").textContent = `${state.completedActivities} atividades`;
+        saveCurrentUserWorkspace();
         renderSubjects();
         openSubjectDetail(subj.id);
       }
@@ -535,7 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Navegação por teclado nas setas quando a aba Sobre nós estiver ativa
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeAllModals();
@@ -602,9 +666,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Abas de filtro de matérias
-  document.querySelectorAll(".filter-tab").forEach((tab) => {
+  document.querySelectorAll(".search-filter-bar .filter-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".filter-tab").forEach((t) => {
+      document.querySelectorAll(".search-filter-bar .filter-tab").forEach((t) => {
         t.classList.remove("active");
         t.setAttribute("aria-selected", "false");
       });
@@ -622,7 +686,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Botão "Continuar de onde parei"
   document.getElementById("btn-continue-study").addEventListener("click", () => {
-    openSubjectDetail("matematica");
+    const firstSubject = state.subjects[0];
+    openSubjectDetail(firstSubject ? firstSubject.id : "matematica");
   });
 
   // Acordeão "Minhas matérias"
@@ -652,7 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => btn.classList.toggle("active"));
   });
 
-  // Submit: Criar nova matéria
+  // Submit: Criar nova matéria (salva na conta atual)
   document.getElementById("form-add-subject").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("input-subject-name").value.trim();
@@ -668,7 +733,7 @@ document.addEventListener("DOMContentLoaded", () => {
     state.subjects.push({
       id: `${id}-${Date.now()}`,
       name,
-      professor: `Prof. ${prof}`,
+      professor: prof.startsWith("Prof") ? prof : `Prof. ${prof}`,
       daysLabel,
       scheduleFull: `${daysLabel} · Horário flexível`,
       colorKey: "teal",
@@ -685,6 +750,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     });
 
+    saveCurrentUserWorkspace();
     renderSubjects();
     closeAllModals();
   });
@@ -697,7 +763,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Submit: Salvar evento na agenda
+  // Submit: Salvar evento na agenda (salva na conta atual)
   document.getElementById("form-add-event").addEventListener("submit", (e) => {
     e.preventDefault();
     const title = document.getElementById("input-event-title").value.trim();
@@ -715,11 +781,12 @@ document.addEventListener("DOMContentLoaded", () => {
       subtitle: `${subject} · ${time}`
     });
 
+    saveCurrentUserWorkspace();
     renderAgenda();
     closeAllModals();
   });
 
-  // Submit: Formulário de Contato (Fale com a gente)
+  // Submit: Formulário de Contato
   document.getElementById("form-contact-support").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("contact-name").value.trim();
@@ -751,17 +818,266 @@ document.addEventListener("DOMContentLoaded", () => {
     const pct = Math.min(100, Math.round((state.dailyGoalDone / state.dailyGoalTotal) * 100));
     document.getElementById("daily-goal-display").textContent = `${state.dailyGoalDone} de ${state.dailyGoalTotal}`;
     document.getElementById("daily-goal-bar").style.width = `${pct}%`;
+    saveCurrentUserWorkspace();
     closeAllModals();
   });
 
-  // Botão FAQ -> Guia de estudos
   document.getElementById("btn-faq-to-guide").addEventListener("click", () => {
     closeAllModals();
     switchView("how-to-study");
   });
 
-  // Resumo da etapa na matéria
   document.getElementById("btn-open-summary").addEventListener("click", () => {
     switchView("how-to-study");
   });
 });
+
+// ==========================================================================
+// SISTEMA DE AUTENTICAÇÃO LOCAL POR NAVEGADOR (HASH SHA-256 + CONTAS ISOLADAS)
+// ==========================================================================
+(function initAuthGateFlow() {
+  const authGate = document.getElementById("authGate");
+  if (!authGate) return;
+
+  const tabLoginMode = document.getElementById("tabLoginMode");
+  const tabRegisterMode = document.getElementById("tabRegisterMode");
+  const loginForm = document.getElementById("loginForm");
+  const loginNameGroup = document.getElementById("loginNameGroup");
+  const loginNameInput = document.getElementById("loginName");
+  const loginEmailInput = document.getElementById("loginEmail");
+  const loginPasswordInput = document.getElementById("loginPassword");
+  const loginConfirmPasswordGroup = document.getElementById("loginConfirmPasswordGroup");
+  const loginConfirmPasswordInput = document.getElementById("loginConfirmPassword");
+  const btnTogglePassword = document.getElementById("btnTogglePassword");
+  const loginRememberInput = document.getElementById("loginRemember");
+  const btnSubmitLogin = document.getElementById("btnSubmitLogin");
+  const loginFeedback = document.getElementById("loginFeedback");
+  const loginBtnLabel = document.getElementById("loginBtnLabel");
+  const btnLogoutHeader = document.getElementById("btnLogoutHeader");
+  const welcomeUserEyebrow = document.getElementById("welcome-user-eyebrow");
+  const savedAccountsCounter = document.getElementById("savedAccountsCounter");
+
+  let authMode = "login";
+  let currentUser = null;
+
+  // Gera hash SHA-256 da senha usando a Web Crypto API nativa do navegador
+  async function hashPassword(plainText) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(`trilha_salt_2026:${plainText}`);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function getRegisteredAccounts() {
+    try {
+      return JSON.parse(localStorage.getItem("trilha_accounts")) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRegisteredAccounts(accounts) {
+    localStorage.setItem("trilha_accounts", JSON.stringify(accounts));
+    updateAccountsCounter();
+  }
+
+  function updateAccountsCounter() {
+    if (!savedAccountsCounter) return;
+    const count = getRegisteredAccounts().length;
+    savedAccountsCounter.textContent =
+      count === 0
+        ? "Nenhuma conta salva ainda · Crie sua conta acima"
+        : `${count} ${count === 1 ? "conta salva" : "contas salvas"} neste navegador · SHA-256`;
+  }
+
+  function goToSubjectsSection() {
+    switchView("dashboard");
+    const subjectsSection = document.getElementById("subjects-anchor");
+    if (subjectsSection) {
+      subjectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function enterPlatform(user) {
+    currentUser = user;
+    authGate.hidden = true;
+
+    const firstName = user.name.trim().split(" ")[0];
+    if (loginBtnLabel) {
+      loginBtnLabel.textContent = `Sair (${firstName})`;
+    }
+    if (welcomeUserEyebrow) {
+      welcomeUserEyebrow.textContent = `OLÁ, ${firstName.toUpperCase()} · CADA DIA CONTA`;
+    }
+
+    const settingsNameInput = document.getElementById("setting-student-name");
+    if (settingsNameInput) {
+      settingsNameInput.value = user.name;
+    }
+
+    // Carrega as matérias e agenda exclusivas deste e-mail
+    loadUserWorkspace(user.email);
+    goToSubjectsSection();
+  }
+
+  function lockPlatform() {
+    currentUser = null;
+    state.currentUserEmail = null;
+    localStorage.removeItem("trilha_active_session");
+    authGate.hidden = false;
+    loginFeedback.hidden = true;
+    loginForm.reset();
+    setAuthMode("login");
+    updateAccountsCounter();
+    setTimeout(() => loginEmailInput.focus(), 30);
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isRegister = mode === "register";
+
+    tabLoginMode.classList.toggle("active", !isRegister);
+    tabLoginMode.setAttribute("aria-selected", String(!isRegister));
+    tabRegisterMode.classList.toggle("active", isRegister);
+    tabRegisterMode.setAttribute("aria-selected", String(isRegister));
+
+    loginNameGroup.hidden = !isRegister;
+    loginConfirmPasswordGroup.hidden = !isRegister;
+    btnSubmitLogin.textContent = isRegister ? "Criar conta e abrir matérias" : "Entrar nas minhas matérias";
+    loginPasswordInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+    loginFeedback.hidden = true;
+  }
+
+  function showError(message, inputToFocus) {
+    loginFeedback.textContent = message;
+    loginFeedback.classList.add("is-error");
+    loginFeedback.hidden = false;
+    if (inputToFocus) inputToFocus.focus();
+  }
+
+  tabLoginMode.addEventListener("click", () => setAuthMode("login"));
+  tabRegisterMode.addEventListener("click", () => setAuthMode("register"));
+
+  btnTogglePassword.addEventListener("click", () => {
+    const isHidden = loginPasswordInput.type === "password";
+    loginPasswordInput.type = isHidden ? "text" : "password";
+    if (loginConfirmPasswordInput) {
+      loginConfirmPasswordInput.type = isHidden ? "text" : "password";
+    }
+    btnTogglePassword.textContent = isHidden ? "Ocultar" : "Mostrar";
+    btnTogglePassword.setAttribute("aria-pressed", String(isHidden));
+  });
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = loginEmailInput.value.trim().toLowerCase();
+    const password = loginPasswordInput.value;
+    const confirmPassword = loginConfirmPasswordInput ? loginConfirmPasswordInput.value : "";
+    const rawName = loginNameInput.value.trim();
+
+    if (authMode === "register" && rawName.length < 2) {
+      return showError("Informe seu nome completo para criar a conta.", loginNameInput);
+    }
+
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!isValidEmail) {
+      return showError("Digite um endereço de e-mail válido (ex.: nome@dominio.com).", loginEmailInput);
+    }
+
+    if (password.length < 6) {
+      return showError("A senha deve ter pelo menos 6 caracteres.", loginPasswordInput);
+    }
+
+    const accounts = getRegisteredAccounts();
+    const passwordHash = await hashPassword(password);
+
+    // FLUXO 1: CRIAR NOVA CONTA NO NAVEGADOR
+    if (authMode === "register") {
+      if (password !== confirmPassword) {
+        return showError("As senhas digitadas não coincidem. Confira e tente novamente.", loginConfirmPasswordInput);
+      }
+
+      const alreadyExists = accounts.some((acc) => acc.email === email);
+      if (alreadyExists) {
+        return showError("Este e-mail já está cadastrado neste navegador. Mude para a aba 'Entrar'.", loginEmailInput);
+      }
+
+      const newAccount = {
+        name: rawName,
+        email,
+        passwordHash,
+        createdAt: new Date().toISOString()
+      };
+
+      accounts.push(newAccount);
+      saveRegisteredAccounts(accounts);
+
+      const sessionData = { name: newAccount.name, email: newAccount.email };
+      if (loginRememberInput.checked) {
+        localStorage.setItem("trilha_active_session", JSON.stringify(sessionData));
+      } else {
+        localStorage.removeItem("trilha_active_session");
+      }
+
+      loginFeedback.classList.remove("is-error");
+      loginFeedback.textContent = `Conta criada com sucesso! Bem-vindo(a), ${newAccount.name}.`;
+      loginFeedback.hidden = false;
+
+      setTimeout(() => enterPlatform(sessionData), 500);
+      return;
+    }
+
+    // FLUXO 2: ENTRAR EM CONTA EXISTENTE (EXIGE E-MAIL E SENHA EXATOS)
+    const matchedAccount = accounts.find((acc) => acc.email === email);
+
+    if (!matchedAccount) {
+      return showError("Nenhuma conta encontrada com este e-mail neste navegador. Clique em 'Criar conta' primeiro.", loginEmailInput);
+    }
+
+    if (matchedAccount.passwordHash !== passwordHash) {
+      return showError("Senha incorreta para este e-mail. Acesso negado.", loginPasswordInput);
+    }
+
+    const sessionData = { name: matchedAccount.name, email: matchedAccount.email };
+    if (loginRememberInput.checked) {
+      localStorage.setItem("trilha_active_session", JSON.stringify(sessionData));
+    } else {
+      localStorage.removeItem("trilha_active_session");
+    }
+
+    loginFeedback.classList.remove("is-error");
+    loginFeedback.textContent = `Acesso autenticado! Abrindo matérias de ${matchedAccount.name}...`;
+    loginFeedback.hidden = false;
+
+    setTimeout(() => enterPlatform(sessionData), 450);
+  });
+
+  if (btnLogoutHeader) {
+    btnLogoutHeader.addEventListener("click", lockPlatform);
+  }
+
+  // Inicialização: verifica se já existe sessão ativa salva no navegador
+  updateAccountsCounter();
+  try {
+    const savedSession = localStorage.getItem("trilha_active_session");
+    if (savedSession) {
+      const parsedSession = JSON.parse(savedSession);
+      // Confirma se a conta ainda existe no registro local
+      const accounts = getRegisteredAccounts();
+      const validAccount = accounts.find((acc) => acc.email === parsedSession.email);
+      if (validAccount) {
+        currentUser = { name: validAccount.name, email: validAccount.email };
+      }
+    }
+  } catch (e) {
+    currentUser = null;
+  }
+
+  if (currentUser) {
+    enterPlatform(currentUser);
+  } else {
+    authGate.hidden = false;
+  }
+})();

@@ -10,6 +10,65 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- TELA INICIAL DE ENTRADA E AUTENTICAÇÃO (FULLSCREEN GATE) -->
+  <section class="auth-gate" id="authGate" aria-labelledby="authGateTitle">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <span class="brand-logo">trilha<span class="brand-dot">.</span></span>
+        <span class="eyebrow">PLANEJADOR ACADÊMICO</span>
+      </div>
+
+      <h1 id="authGateTitle">Organize seus estudos em um só lugar</h1>
+      <p class="auth-gate-desc">Entre com sua conta cadastrada neste navegador ou crie um novo perfil para salvar suas matérias e metas.</p>
+
+      <!-- Abas Entrar / Criar conta -->
+      <div class="filter-tabs login-mode-tabs" id="authModeTabs" role="tablist" aria-label="Modo de acesso">
+        <button type="button" class="filter-tab active" id="tabLoginMode" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" class="filter-tab" id="tabRegisterMode" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+
+      <form class="modal-form" id="loginForm" novalidate>
+        <div class="form-group" id="loginNameGroup" hidden>
+          <label for="loginName">Nome completo</label>
+          <input type="text" id="loginName" placeholder="Ex.: Lucas Massaru" autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">E-mail acadêmico ou pessoal</label>
+          <input type="email" id="loginEmail" placeholder="seu.nome@sempreceub.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <div class="password-input-wrap">
+            <input type="password" id="loginPassword" placeholder="Mínimo de 6 caracteres" autocomplete="current-password" minlength="6" required />
+            <button type="button" class="btn-toggle-pass" id="btnTogglePassword" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="loginConfirmPasswordGroup" hidden>
+          <label for="loginConfirmPassword">Confirmar senha</label>
+          <input type="password" id="loginConfirmPassword" placeholder="Digite a mesma senha novamente" autocomplete="new-password" minlength="6" />
+        </div>
+
+        <div class="login-options-row">
+          <label class="checkbox-inline" for="loginRemember">
+            <input type="checkbox" id="loginRemember" checked />
+            <span>Manter conectado neste navegador</span>
+          </label>
+        </div>
+
+        <div class="contact-feedback" id="loginFeedback" role="status" aria-live="polite" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="btnSubmitLogin">Entrar nas minhas matérias</button>
+      </form>
+
+      <div class="auth-gate-footer">
+        <span id="savedAccountsCounter">Autenticação local segura (SHA-256) · WCAG AA/AAA</span>
+      </div>
+    </div>
+  </section>
+
   <div class="app-shell">
     <!-- SIDEBAR -->
     <aside class="sidebar" aria-label="Menu principal">
@@ -110,6 +169,10 @@
         <div class="topbar-actions">
           <span class="current-date">Quarta-feira, 18 de novembro</span>
 
+          <button type="button" class="btn btn-outline" id="btnLogoutHeader" title="Encerrar sessão e trocar de conta">
+            <span id="loginBtnLabel">Sair da conta</span>
+          </button>
+
           <button type="button" class="btn btn-outline btn-a11y-toggle" id="btn-toggle-a11y" aria-expanded="false" aria-controls="accessibility-panel">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="12" cy="5" r="2"/><path d="M4 9h16"/><path d="M12 9v6"/><path d="M9 21l3-6 3 6"/>
@@ -148,7 +211,7 @@
           <!-- COLUNA ESQUERDA -->
           <div class="dashboard-main">
             <div class="page-intro">
-              <span class="eyebrow">CADA DIA CONTA</span>
+              <span class="eyebrow" id="welcome-user-eyebrow">CADA DIA CONTA</span>
               <h1>Seu futuro começa no próximo passo.</h1>
               <p>Organize suas matérias. Respeite seu ritmo. Continue evoluindo.</p>
             </div>
@@ -218,7 +281,7 @@
             </section>
 
             <!-- MINHAS MATÉRIAS + ABAS DE PESQUISA E FILTROS -->
-            <section class="subjects-section" aria-labelledby="heading-subjects">
+            <section class="subjects-section" id="subjects-anchor" aria-labelledby="heading-subjects">
               <div class="section-header">
                 <div>
                   <h2 id="heading-subjects">Minhas matérias</h2>
@@ -325,7 +388,7 @@
         </div>
       </main>
 
-      <!-- VIEW 2: DETALHE DA MATÉRIA (EX: MATEMÁTICA) -->
+      <!-- VIEW 2: DETALHE DA MATÉRIA -->
       <section id="view-subject-detail" class="view-section" aria-label="Detalhes da matéria">
         <div class="subpage-container">
           <button type="button" class="btn-back" data-view="dashboard">← Voltar ao meu espaço</button>
@@ -382,7 +445,7 @@
         </div>
       </section>
 
-      <!-- VIEW 3: COMO ESTUDAR (ESTRATÉGIAS DE ESTUDO) -->
+      <!-- VIEW 3: COMO ESTUDAR -->
       <section id="view-how-to-study" class="view-section" aria-label="Guia de estratégias de estudo">
         <div class="subpage-container">
           <button type="button" class="btn-back" data-view="dashboard">← Voltar ao meu espaço</button>
@@ -438,7 +501,7 @@
         </div>
       </section>
 
-      <!-- VIEW 4: SOBRE NÓS (CARROSSEL DE IMAGENS + CARTÕES EXPLICATIVOS) -->
+      <!-- VIEW 4: SOBRE NÓS (CARROSSEL) -->
       <section id="view-about-us" class="view-section" aria-label="Sobre nós e pilares do trilha">
         <div class="subpage-container">
           <button type="button" class="btn-back" data-view="dashboard">← Voltar ao meu espaço</button>
@@ -447,16 +510,14 @@
           <h1 class="detail-title">Acreditamos que estudar bem começa com clareza.</h1>
           <p class="detail-sub">Conheça os pilares da nossa plataforma e como transformamos metas acadêmicas em passos reais.</p>
 
-          <!-- CARROSSEL INTERATIVO DE IMAGENS -->
           <div class="carousel-wrapper" role="region" aria-roledescription="carrossel" aria-label="Pilares do projeto trilha">
             <div class="carousel-viewport">
               <div class="carousel-track" id="about-carousel-track">
-                <!-- SLIDE 1 -->
                 <article class="carousel-slide" aria-hidden="false">
                   <div class="carousel-media">
                     <img
                       src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfWqH-GVBKZLz24An9dFD69JEdHMcDdsVGYDfMxzSkTQ&s=10"
-                      alt="O trilha. nasceu para substituir planilhas confusas e listas intermináveis por um espaço limpo e acolhedor. Aqui, cada disciplina tem o seu próprio caminho, com metas claras para você saber exatamente por onde começar."
+                      alt="Organização sem sobrecarga no trilha."
                       data-placeholder="img/slide-1.jpg — Propósito"
                     />
                   </div>
@@ -467,12 +528,11 @@
                   </div>
                 </article>
 
-                <!-- SLIDE 2 -->
                 <article class="carousel-slide" aria-hidden="true">
                   <div class="carousel-media">
                     <img
                       src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRepfWZNaVxdLOEVKQneZeEQWMXRtsC3rkND8XN9Oqqpw&s=10"
-                      alt="Grandes conquistas vêm da regularidade diária, não de maratonas exaustivas. Acompanhe suas sessões concluídas, respeite o seu ritmo e transforme pequenos blocos de foco em evolução real ao longo do semestre."
+                      alt="Constância diária nos estudos"
                       data-placeholder="img/slide-2.jpg — Constância"
                     />
                   </div>
@@ -483,12 +543,11 @@
                   </div>
                 </article>
 
-                <!-- SLIDE 3 -->
                 <article class="carousel-slide" aria-hidden="true">
                   <div class="carousel-media">
                     <img
                       src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjzk1uVy58-L-HqXMz_lvLWe5Oga0W9Mjs2txGtOm-Ig&s=10"
-                      alt="Com o calendário anual integrado à sua agenda semanal, você visualiza feriados, datas de provas e sessões de revisão com antecedência — garantindo tranquilidade para estudar e espaço para descansar sem culpa."
+                      alt="Planejamento anual e revisões"
                       data-placeholder="img/slide-3.jpg — Planejamento"
                     />
                   </div>
@@ -499,12 +558,11 @@
                   </div>
                 </article>
 
-                <!-- SLIDE 4 -->
                 <article class="carousel-slide" aria-hidden="true">
                   <div class="carousel-media">
                     <img
                       src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5GFGQ4EDtl8sOB8W7_DvhPN_LKi2WmAMRyr-LDmhSAg&s=10"
-                      alt="Projetado seguindo as diretrizes internacionais de acessibilidade (WCAG), o trilha. oferece modo escuro, alto contraste, redimensionamento de fontes e navegação completa por teclado para que qualquer estudante aprenda com conforto."
+                      alt="Acessibilidade digital WCAG"
                       data-placeholder="img/slide-4.jpg — Inclusão"
                     />
                   </div>
@@ -517,7 +575,6 @@
               </div>
             </div>
 
-            <!-- CONTROLES DO CARROSSEL -->
             <div class="carousel-controls">
               <div class="carousel-nav-btns">
                 <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Slide anterior">← Anterior</button>
@@ -535,7 +592,6 @@
             </div>
           </div>
 
-          <!-- CARTÕES EXPLICATIVOS -->
           <h2 class="section-subtitle">Como o trilha. ajuda na sua jornada</h2>
           <div class="explanatory-cards-grid">
             <article class="explanatory-card">
@@ -597,7 +653,7 @@
       <p class="modal-desc">Reúna suas aulas, materiais e objetivos em uma única trilha.</p>
 
       <div class="modal-preview-badge">
-        <strong>PRÉVIA DO CADASTRO</strong> · Exemplo preenchido para explorar o fluxo
+        <strong>CADASTRO PERSONALIZADO</strong> · Salvo automaticamente na sua conta deste navegador
       </div>
 
       <form id="form-add-subject" class="modal-form">
@@ -723,7 +779,7 @@
         </div>
 
         <div class="modal-footer">
-          <span class="footer-note">Demonstração com dados de exemplo.</span>
+          <span class="footer-note">Salvo na agenda da sua conta.</span>
           <div class="modal-actions">
             <button type="button" class="btn btn-outline" data-close-modal>Cancelar</button>
             <button type="submit" class="btn btn-primary">Salvar evento</button>
@@ -782,7 +838,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: FALE COM A GENTE (FORMULÁRIO DE CONTATO + FAQ) -->
+  <!-- MODAL 5: FALE COM A GENTE -->
   <div class="modal-backdrop" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title" hidden>
     <div class="modal-box modal-contact-box">
       <button type="button" class="modal-close" data-close-modal aria-label="Fechar suporte">✕</button>
