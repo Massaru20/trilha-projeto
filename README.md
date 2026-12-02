@@ -43,7 +43,7 @@ Acompanhamento dos requisitos finais da disciplina:
 - [x] Painel de Acessibilidade (alternância entre Modo Claro/Escuro/Alto Contraste e controle de tamanho de fonte `+A` / `-A`).
 - [x] Abas de pesquisa e filtros dinâmicos de matérias.
 - [x] Formulário funcional de envio de mensagens na seção de contato.
-- [ ] Tela/Modal de Login ("Entrar com conta") para autenticação do estudante.
+- [x] Tela/Modal de Login ("Entrar com conta") para autenticação do estudante.
 
 ---
 
